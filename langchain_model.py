@@ -47,12 +47,21 @@ def get_story_details(story_id: int) -> Dict:
 
     # Return only relevant fields to reduce token usage
     return {
-        "title": story.get("title"),
-        "url": story.get("url"),
-        "score": story.get("score"),
-        "by": story.get("by"),
-        "time": story.get("time"),
-        "descendants": story.get("descendants", 0)  # number of comments
+        "id": story.get("id"), # The item's unique id.
+        "deleted": story.get("deleted"), # true if the item is deleted.
+        "type": story.get("type"), # The type of item. One of "job", "story", "comment", "poll", or "pollopt".
+        "by": story.get("by"), # The username of the item's author.
+        "time": story.get("time"), # Creation date of the item, in Unix Time.
+        "text": story.get("text"), # The comment, story or poll text. HTML.
+        "dead": story.get("dead"), # true if the item is dead.
+        "parent": story.get("parent"), # The comment's parent: either another comment or the relevant story.
+        "poll": story.get("poll"), # The pollopt's associated poll.
+        "kids": story.get("kids"), # The ids of the item's comments, in ranked display order.
+        "url": story.get("url"), # The URL of the story.
+        "score": story.get("score"), # The story's score, or the votes for a pollopt.
+        "title": story.get("title"), # The title of the story, poll or job. HTML.
+        "parts": story.get("parts"), # A list of related pollopts, in display order.
+        "descendants": story.get("descendants", 0) # In the case of stories or polls, the total comment count.
     }
 
 @tool
